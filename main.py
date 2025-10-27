@@ -3,7 +3,8 @@
 启动命令: uvicorn main:app --reload
 访问地址: http://127.0.0.1:8000
 """
-
+import os
+os.environ['no_proxy'] = 'localhost,127.0.0.1'
 from fastapi import FastAPI, File, UploadFile, HTTPException
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
@@ -22,6 +23,7 @@ from langchain_classic.chains import RetrievalQA
 from langchain_core.prompts import PromptTemplate
 import faiss
 from fastapi.middleware.cors import CORSMiddleware
+import time
 # ==================== 配置 ====================
 MODEL_NAME = "llama3:8b"
 EMBEDDING_MODEL = "nomic-embed-text"
